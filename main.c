@@ -3,6 +3,18 @@
 #include <unistd.h>
 #include <string.h>
 
+void print_grid(char grid[10][10]) {
+    system("clear");
+    for(int i = 0; i <= 9; i++) {
+        for(int j = 0; j <= 9; j++) {
+            printf("[%c]", grid[j][i]);
+        }
+        printf("\n");
+    }
+    printf("\n");
+
+}
+
 // -- FUNCTIONS -- //
 void check_limits(int *state_x, int *state_y) {
     if (*state_x < 0) {
@@ -28,15 +40,21 @@ int main() {
     int state_x = 0;
     int state_y = 0;
 
+    for(int i = 0; i <= 9; i++) {
+        for(int j = 0; j <= 9; j++) {
+            grid[i][j] = 'O';
+        }
+    }
+
     while (1) {
-	// -- getting input -- //
+	    // -- getting input -- //
         printf("[-] Input (w/s/a/d) >> ");
         scanf(" %c", input);
  	
-	// -- making the last box empty -- //
-	grid[state_x][state_y] = 'O';
+	    // -- making the last box empty -- //
+	    grid[state_x][state_y] = 'O';
 
-	// -- if statements -- //
+	    // -- if statements -- //
         if (strcmp(input, "a") == 0) {
             state_x += 1;
         }
@@ -55,13 +73,15 @@ int main() {
 
 
         check_limits(&state_x, &state_y);
+        /* -- DEBUG  --  
         printf("y - %d\nx - %d", state_y, state_x);
-
+        */
         
         // -- updating grid -- //
         grid[state_x][state_y] = 'X';
 	
-	// -- print grid -- //
+	    // -- print grid -- //
+        print_grid(grid);
     }
 
     return 0;
